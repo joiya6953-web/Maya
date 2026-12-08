@@ -1,0 +1,6 @@
+# Point to your Android SDK location (Android Studio fills sdk.dir automatically)
+# sdk.dir=/Users/yourname/Library/Android/sdk
+
+# Optional default Gemini API key injected into BuildConfig at compile time (never commit local.properties)
+# Or leave unset and configure your own Gemini API key directly inside the Maya AI app Settings screen.
+GEMINI_API_KEY=

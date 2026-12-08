@@ -1,0 +1,850 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  button, [role="button"], a {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+/* Custom Maya Orb animations */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes orb-pulse-glow {
+  0%, 100% {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.45)) drop-shadow(0 0 50px rgba(244, 63, 94, 0.25));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.75)) drop-shadow(0 0 75px rgba(244, 63, 94, 0.45));
+  }
+}
+
+@keyframes ripple-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.animate-orb-float {
+  animation: orb-float 4.5s ease-in-out infinite;
+}
+
+.animate-orb-glow {
+  animation: orb-pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes xray-beam-sweep {
+  0% {
+    top: -4%;
+  }
+  50% {
+    top: 96%;
+  }
+  100% {
+    top: -4%;
+  }
+}
+
+@keyframes xray-beam-sweep-x {
+  0% {
+    left: -4%;
+  }
+  50% {
+    left: 98%;
+  }
+  100% {
+    left: -4%;
+  }
+}
+
+@keyframes reticle-scan {
+  0%, 100% {
+    top: 8%;
+  }
+  50% {
+    top: 90%;
+  }
+}
+
+.animate-xray-sweep {
+  animation: xray-beam-sweep 2.1s ease-in-out infinite;
+}
+
+.animate-xray-sweep-x {
+  animation: xray-beam-sweep-x 2.8s ease-in-out infinite;
+}
+
+.animate-reticle-scan {
+  animation: reticle-scan 2.6s ease-in-out infinite;
+}
+
+@keyframes xray-rays-pulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.animate-xray-rays-pulse {
+  animation: xray-rays-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes laser-depth-sweep {
+  0% {
+    transform: translateY(-42%) scaleX(0.88);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(42%) scaleX(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-42%) scaleX(0.88);
+    opacity: 0.35;
+  }
+}
+
+@keyframes laser-node-lock {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+.animate-laser-depth {
+  animation: laser-depth-sweep 2.4s ease-in-out infinite;
+}
+
+.animate-laser-lock {
+  animation: laser-node-lock 1.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* J.A.R.V.I.S. & High-Agent Linear Passing Beams (Compositor-Only transform/opacity) */
+@keyframes jarvis-pass-right {
+  0% {
+    transform: translateX(-110vw);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-pass-left {
+  0% {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-110vw);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-pass-down {
+  0% {
+    transform: translateY(-35vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-pass-up {
+  0% {
+    transform: translateY(115vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-35vh);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-diag-pass {
+  0% {
+    transform: translate3d(-45vw, -45vh, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(45vw, 45vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-dash-flow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-jarvis-pass-right {
+  animation: jarvis-pass-right 3.2s linear infinite;
+}
+
+.animate-jarvis-pass-left {
+  animation: jarvis-pass-left 3.8s linear infinite;
+}
+
+.animate-jarvis-pass-down {
+  animation: jarvis-pass-down 4.1s linear infinite;
+}
+
+.animate-jarvis-pass-up {
+  animation: jarvis-pass-up 4.6s linear infinite;
+}
+
+.animate-jarvis-diag-pass {
+  animation: jarvis-diag-pass 3.5s linear infinite;
+}
+
+.animate-jarvis-dash-flow {
+  animation: jarvis-dash-flow 2.4s linear infinite;
+}
+
+@keyframes fade-in-action {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kinetic-ripple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-action 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kinetic-ripple {
+  animation: kinetic-ripple 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes circuit-pulse-flow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes holo-breath {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.022);
+    opacity: 1;
+  }
+}
+
+@keyframes holo-ring-drift {
+  0%, 100% {
+    transform: scale(0.98);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+.animate-circuit-flow {
+  animation: circuit-pulse-flow 2.8s linear infinite;
+}
+
+.animate-holo-breath {
+  animation: holo-breath 4.4s ease-in-out infinite;
+}
+
+.animate-holo-drift {
+  animation: holo-ring-drift 3.4s ease-in-out infinite;
+}
+
+@keyframes brain-wire-emerge {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.76);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.07);
+  }
+}
+
+@keyframes brain-wire-pulse {
+  0%, 100% {
+    transform: translateY(-2px) scale(1.06);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.11);
+  }
+}
+
+@keyframes brain-synapse-flow {
+  0% {
+    stroke-dashoffset: 120;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes brain-synapse-flow-reverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 120;
+  }
+}
+
+@keyframes synapse-node-ping {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 1;
+  }
+}
+
+.animate-brain-emerge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    brain-wire-emerge 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    brain-wire-pulse 2.6s ease-in-out 460ms infinite;
+}
+
+.animate-brain-synapse {
+  animation: brain-synapse-flow 1.45s linear infinite;
+}
+
+.animate-brain-synapse-reverse {
+  animation: brain-synapse-flow-reverse 1.75s linear infinite;
+}
+
+.animate-synapse-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: synapse-node-ping 1.25s ease-in-out infinite;
+}
+
+@keyframes fullscreen-brain-expand {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes maya-enter-brain {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(1.26);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+@keyframes brain-orbit-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes brain-orbit-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-fullscreen-brain {
+  animation: fullscreen-brain-expand 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-maya-enter-brain {
+  animation: maya-enter-brain 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-brain-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brain-orbit-cw 22s linear infinite;
+}
+
+.animate-brain-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brain-orbit-ccw 16s linear infinite;
+}
+
+@keyframes mech-gear-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mech-gear-ccw {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wire-surge-flow {
+  0% {
+    stroke-dashoffset: 160;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-mech-gear-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mech-gear-cw 11s linear infinite;
+}
+
+.animate-mech-gear-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mech-gear-ccw 8.5s linear infinite;
+}
+
+.animate-mech-gear-slow-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mech-gear-cw 18s linear infinite;
+}
+
+.animate-wire-surge {
+  animation: wire-surge-flow 1.35s linear infinite;
+}
+
+.animate-wire-surge-fast {
+  animation: wire-surge-flow 0.9s linear infinite;
+}
+
+@keyframes brain-sync-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.animate-brain-sync-sweep {
+  animation: brain-sync-sweep 1.3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes lightning-arc-shoot {
+  0% {
+    stroke-dashoffset: 420;
+    opacity: 0.15;
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.25;
+  }
+  84% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -420;
+    opacity: 0.1;
+  }
+}
+
+@keyframes lightning-flicker-a {
+  0%, 100% { opacity: 0.12; }
+  8% { opacity: 1; }
+  12% { opacity: 0.2; }
+  17% { opacity: 0.95; }
+  24% { opacity: 0.08; }
+  52% { opacity: 0.14; }
+  56% { opacity: 1; }
+  61% { opacity: 0.35; }
+  66% { opacity: 0.9; }
+  74% { opacity: 0.1; }
+}
+
+@keyframes lightning-flicker-b {
+  0%, 100% { opacity: 0.08; }
+  28% { opacity: 0.12; }
+  32% { opacity: 1; }
+  37% { opacity: 0.18; }
+  41% { opacity: 0.92; }
+  48% { opacity: 0.08; }
+  82% { opacity: 0.15; }
+  86% { opacity: 1; }
+  92% { opacity: 0.25; }
+}
+
+@keyframes brain-voltage-glow {
+  0%, 100% { opacity: 0.35; }
+  14% { opacity: 0.85; }
+  22% { opacity: 0.42; }
+  58% { opacity: 0.95; }
+  68% { opacity: 0.38; }
+}
+
+.animate-lightning-shoot {
+  animation: lightning-arc-shoot 1.05s linear infinite;
+}
+
+.animate-lightning-shoot-fast {
+  animation: lightning-arc-shoot 0.72s linear infinite;
+}
+
+.animate-lightning-flicker-a {
+  animation: lightning-flicker-a 1.4s linear infinite;
+}
+
+.animate-lightning-flicker-b {
+  animation: lightning-flicker-b 1.75s linear infinite;
+}
+
+.animate-brain-voltage-glow {
+  animation: brain-voltage-glow 1.3s ease-in-out infinite;
+}
+
+@keyframes jarvis-tear-fall {
+  0% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(4px) scale(1);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translateY(34px) scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(52px) scale(0.55);
+    opacity: 0;
+  }
+}
+
+@keyframes jarvis-heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.18);
+  }
+  28% {
+    transform: scale(1.02);
+  }
+  42% {
+    transform: scale(1.14);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+@keyframes jarvis-sparkle-float {
+  0% {
+    transform: translateY(8px) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-jarvis-tear-fall {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: jarvis-tear-fall 2.4s cubic-bezier(0.32, 0, 0.67, 0.85) infinite;
+}
+
+.animate-jarvis-tear-fall-delay {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: jarvis-tear-fall 2.4s cubic-bezier(0.32, 0, 0.67, 0.85) 1.15s infinite;
+}
+
+.animate-jarvis-heartbeat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jarvis-heartbeat 1.35s ease-in-out infinite;
+}
+
+.animate-jarvis-sparkle-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jarvis-sparkle-float 2.6s ease-out infinite;
+}
+
+/* Cyberpunk Chamfered HUD Geometry (Stonic-style crisp polygonal cuts) */
+.cyber-chamfer-node {
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+.cyber-chamfer-badge {
+  clip-path: polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px);
+}
+
+.cyber-chamfer-viewport {
+  clip-path: polygon(22px 0%, calc(100% - 22px) 0%, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0% calc(100% - 22px), 0% 22px);
+}
+
+.cyber-chamfer-btn {
+  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-jarvis-pass-right,
+  .animate-jarvis-pass-left,
+  .animate-jarvis-pass-down,
+  .animate-jarvis-pass-up,
+  .animate-jarvis-diag-pass,
+  .animate-jarvis-dash-flow,
+  .animate-fade-in,
+  .animate-kinetic-ripple,
+  .animate-circuit-flow,
+  .animate-holo-breath,
+  .animate-holo-drift,
+  .animate-brain-emerge,
+  .animate-brain-synapse,
+  .animate-brain-synapse-reverse,
+  .animate-synapse-ping,
+  .animate-fullscreen-brain,
+  .animate-maya-enter-brain,
+  .animate-brain-orbit-cw,
+  .animate-brain-orbit-ccw,
+  .animate-mech-gear-cw,
+  .animate-mech-gear-ccw,
+  .animate-mech-gear-slow-cw,
+  .animate-wire-surge,
+  .animate-wire-surge-fast,
+  .animate-brain-sync-sweep,
+  .animate-lightning-shoot,
+  .animate-lightning-shoot-fast,
+  .animate-lightning-flicker-a,
+  .animate-lightning-flicker-b,
+  .animate-brain-voltage-glow,
+  .animate-jarvis-tear-fall,
+  .animate-jarvis-tear-fall-delay,
+  .animate-jarvis-heartbeat,
+  .animate-jarvis-sparkle-float {
+    animation: none;
+  }
+}
+
+/* Markdown styling inside assistant bubble */
+.markdown-content p {
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+}
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+.markdown-content ul, .markdown-content ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+}
+.markdown-content ul {
+  list-style-type: disc;
+}
+.markdown-content ol {
+  list-style-type: decimal;
+}
+.markdown-content li {
+  margin-bottom: 0.25rem;
+  line-height: 1.6;
+}
+.markdown-content h1, .markdown-content h2, .markdown-content h3, .markdown-content h4 {
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: inherit;
+}
+.markdown-content h1 { font-size: 1.35rem; }
+.markdown-content h2 { font-size: 1.2rem; }
+.markdown-content h3 { font-size: 1.05rem; }
+.markdown-content blockquote {
+  border-left: 3px solid rgba(139, 92, 246, 0.6);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+  font-style: italic;
+  opacity: 0.9;
+}
+.markdown-content hr {
+  margin: 1rem 0;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+.markdown-content th, .markdown-content td {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.4rem 0.65rem;
+  text-align: left;
+}
+.markdown-content th {
+  background: rgba(139, 92, 246, 0.1);
+  font-weight: 600;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}

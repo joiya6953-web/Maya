@@ -1,0 +1,11 @@
+{
+  "name": "Maya — Your Personal AI Companion",
+  "description": "Meet Maya: an empathetic, intelligent, and proactive AI assistant for brainstorming, daily productivity, task planning, and meaningful conversations.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
